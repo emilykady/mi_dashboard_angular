@@ -1,0 +1,27 @@
+<h2 class="my-6 text-2xl font-semibold text-gray-700 dark:text-gray-200">Data Binding</h2>
+
+<div class="grid gap-6 mb-8 md:grid-cols-2">
+  <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+    <h4 class="mb-4 font-semibold text-gray-600 dark:text-gray-300">Interpolación y Event Binding</h4>
+    <p class="text-gray-600 dark:text-gray-400">Contador actual: <span class="font-bold text-purple-600">{{ contador }}</span></p>
+    <button (click)="sumar()" class="mt-4 px-4 py-2 text-sm font-medium leading-5 text-white bg-purple-600 rounded-lg hover:bg-purple-700">
+      Incrementar
+    </button>
+  </div>
+
+  <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+    <h4 class="mb-4 font-semibold text-gray-600 dark:text-gray-300">Two-Way Data Binding</h4>
+    <input [(ngModel)]="nombre" class="w-full px-3 py-2 text-sm border rounded-md dark:bg-gray-700 dark:text-gray-200" placeholder="Escribe tu nombre">
+    <p class="mt-2 text-gray-600 dark:text-gray-400 italic">Hola, {{ nombre || 'extraño' }}!</p>
+  </div>
+
+  <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800 col-span-2">
+    <h4 class="mb-4 font-semibold text-gray-600 dark:text-gray-300">Property Binding y *ngIf</h4>
+    <button (click)="toggleImagen()" class="mb-4 px-4 py-2 text-xs font-medium text-purple-600 border border-purple-600 rounded-lg">
+      {{ mostrarImagen ? 'Ocultar Logo' : 'Mostrar Logo' }}
+    </button>
+    <div *ngIf="mostrarImagen" class="flex justify-center">
+      <img [src]="urlImagen" alt="Logo Angular" class="w-20">
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="p-4 bg-blue-100 rounded-lg border-2 border-blue-300">
+  <h4 class="font-bold text-blue-800">Soy el Componente Hijo</h4>
+  
+  <p class="mt-2 text-sm">Mensaje del Padre: 
+    <span class="font-semibold text-purple-700">{{ mensajeDesdePadre }}</span>
+  </p>
+
+  <div class="mt-4">
+    <input [(ngModel)]="textoHijo" placeholder="Escribe al padre..." 
+           class="p-2 text-sm border rounded shadow-sm">
+    <button (click)="enviarAlPadre()" 
+            class="ml-2 px-3 py-2 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">
+      Enviar al Padre
+    </button>
+  </div>
+</div>

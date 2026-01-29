@@ -1,0 +1,61 @@
+<div class="p-6 bg-white rounded-lg shadow-md dark:bg-gray-800">
+  <h2 class="text-2xl font-bold mb-6 text-gray-700 dark:text-gray-200">Registro de Práctica</h2>
+
+  <form [formGroup]="practicaForm" (ngSubmit)="enviarFormulario()">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      
+      <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Nombre</span>
+        <input formControlName="nombre" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700" placeholder="Juan">
+      </label>
+
+      <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Primer Apellido</span>
+        <input formControlName="apellido1" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700">
+      </label>
+
+      <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Email</span>
+        <input type="email" formControlName="email" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700">
+      </label>
+
+      <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Teléfono</span>
+        <input formControlName="telefono" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700">
+      </label>
+
+      <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">País</span>
+        <select formControlName="pais" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700">
+          <option value="España">España</option>
+          <option value="México">México</option>
+          <option value="Argentina">Argentina</option>
+        </select>
+      </label>
+
+      <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Fecha de Nacimiento</span>
+        <input type="date" formControlName="fechaNacimiento" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700">
+      </label>
+
+      <label class="block text-sm md:col-span-2">
+        <span class="text-gray-700 dark:text-gray-400">Comentarios</span>
+        <textarea formControlName="comentarios" class="block w-full mt-1 text-sm border rounded p-2 dark:bg-gray-700" rows="3"></textarea>
+      </label>
+
+      <div class="md:col-span-2 mt-4">
+        <label class="flex items-center dark:text-gray-400">
+          <input type="checkbox" formControlName="aceptoPolitica" class="text-purple-600 form-checkbox">
+          <span class="ml-2">Acepto la política de privacidad</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <button type="submit" 
+        class="px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700">
+        Enviar Formulario
+        </button>
+    </div>
+  </form>
+</div>

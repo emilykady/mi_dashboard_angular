@@ -1,0 +1,68 @@
+<div class="p-6 bg-white rounded-lg shadow-md dark:bg-gray-800 mb-8">
+  <h2 class="text-2xl font-bold mb-6 text-gray-700 dark:text-gray-200">Comunicación usando la url y Store</h2>
+
+  <div class="w-full overflow-hidden rounded-lg shadow-xs border dark:border-gray-700">
+    <div class="w-full overflow-x-auto">
+      <table class="w-full whitespace-no-wrap">
+        <thead>
+          <tr class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+            <th class="px-4 py-3">Alumno</th>
+            <th class="px-4 py-3">Estado de Trabajo</th>
+            <th class="px-4 py-3 text-right">Detalle</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+          <tr *ngFor="let alumno of listaAlumnos" class="text-gray-700 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
+            <td class="px-4 py-3">
+              <div class="flex items-center text-sm">
+                <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block bg-gray-200">
+                   <img class="object-cover w-full h-full rounded-full" src="https://ui-avatars.com/api/?name={{alumno.nombre}}&background=random" alt=""/>
+                </div>
+                <div>
+                  <p class="font-semibold">{{ alumno.nombre }}</p>
+                  <p class="text-xs text-gray-600 dark:text-gray-400">{{ alumno.email }}</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3 text-sm">
+              <div class="flex items-center">
+                <div class="w-full bg-gray-200 rounded-full h-1.5 mr-2 max-w-[100px]">
+                  <div class="bg-blue-600 h-1.5 rounded-full" [style.width.%]="alumno.progreso"></div>
+                </div>
+                <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                  {{ alumno.progreso }}%
+                </span>
+              </div>
+            </td>
+            <td class="px-4 py-3 text-sm text-right">
+              <button class="px-3 py-1 text-xs font-medium text-green-600 border border-green-600 rounded-lg hover:bg-green-600 hover:text-white">
+                Abrir vista detalle
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<hr class="my-8 border-gray-200 dark:border-gray-700">
+
+<div class="p-6 bg-white rounded-lg shadow-md dark:bg-gray-800">
+  <h2 class="text-xl font-bold mb-4 text-purple-600">Comunicación entre Componentes (Input/Output)</h2>
+  
+  <div class="mb-6">
+    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Escribe aquí (Padre):</label>
+    <input [(ngModel)]="textoPadre" class="mt-1 p-2 w-full border rounded-md dark:bg-gray-700" placeholder="Este texto viajará al hijo...">
+  </div>
+
+  <app-hijo 
+    [mensajeDesdePadre]="textoPadre" 
+    (respuestaHijo)="recibirDelHijo($event)">
+  </app-hijo>
+
+  <div class="mt-6 p-4 bg-green-50 border-l-4 border-green-500 rounded-r-lg" *ngIf="mensajeRecibido">
+    <p class="text-sm font-bold text-green-700">Respuesta recibida del hijo:</p>
+    <p class="text-gray-700 italic">"{{ mensajeRecibido }}"</p>
+  </div>
+</div>
